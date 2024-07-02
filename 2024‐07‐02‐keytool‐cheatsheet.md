@@ -38,6 +38,14 @@ keytool -genkeypair -alias dsa \
   -storetype "$TYPE" \
   -keystore key-store-"$STOREPASS".p12
 
+keytool -genseckey -alias aes \
+  -storepass "$STOREPASS" \
+  -keyalg AES \
+  -keysize 128 \
+  -validity 36500 \
+  -storetype "$TYPE" \
+  -keystore key-store-"$STOREPASS".p12
+
 keytool -list \
   -keystore key-store-"$STOREPASS".p12 \
   -storepass "$STOREPASS"
