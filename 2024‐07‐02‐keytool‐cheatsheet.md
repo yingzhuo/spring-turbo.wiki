@@ -66,12 +66,8 @@ keytool -list \
   -keystore key-store-"$STOREPASS".$FILEEXT \
   -storepass "$STOREPASS"
 
-# =========================================================
+
 # 到此为止，就有了一个”N合一“秘钥
-# 为了使用方便，以下脚本利用OpenSSL工具导出
-#  1. PKCS#8格式的私钥PEM
-#  2. X509格式的私钥PEM
-# =========================================================
 
 for alias in "rsa" "ec" "dsa"; do
 
@@ -96,6 +92,14 @@ for alias in "rsa" "ec" "dsa"; do
         -passin pass:"$STOREPASS" \
         -passout pass:"$STOREPASS"
 
+    # 利用OpenSSL导出证书
+    openssl x509 \
+        -in "$alias-$STOREPASS.pem" \
+        -inform PEM \
+        -passin pass:"$STOREPASS" \
+        -outform PEM \
+        -out "$alias-cert-x509.pem"
+
     # 利用OpenSSL导出公钥
     openssl x509 \
         -in "$alias-$STOREPASS.pem" \
@@ -116,9 +120,6 @@ for alias in "rsa" "ec" "dsa"; do
         -out "$alias-private-key-pkcs8.pem" \
         -nocrypt
 
-    # 删除过渡文件
-    # rm -f "$alias-$STOREPASS.pem"
-    # rm -f "$alias-$STOREPASS.$FILEEXT"
 done
 ```
 
